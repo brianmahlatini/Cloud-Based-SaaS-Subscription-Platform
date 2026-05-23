@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: saas-billing-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/saas_billing}
+    username: ${SPRING_DATASOURCE_USERNAME:saas}
+    password: ${SPRING_DATASOURCE_PASSWORD:saas_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET:dev_only_replace_me_with_a_real_secret}
+  cors:
+    frontend-origin: ${APP_FRONTEND_ORIGIN:http://localhost:4200}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_replace_me}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_replace_me}
+    success-url: ${STRIPE_SUCCESS_URL:http://localhost:4200/billing/success}
+    cancel-url: ${STRIPE_CANCEL_URL:http://localhost:4200/billing/cancelled}

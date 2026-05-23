@@ -1,0 +1,8 @@
+package com.example.saas.billing.usage;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.UUID;
+
+public interface UsageEventRepository extends JpaRepository<UsageEvent, UUID> {
+    boolean existsByTenantIdAndIdempotencyKey(UUID tenantId, String idempotencyKey);
+}
